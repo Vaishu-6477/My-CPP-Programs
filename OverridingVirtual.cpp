@@ -1,0 +1,59 @@
+#include<iostream>
+using namespace std;
+
+
+class Base
+{
+    public:
+    int i,j;
+
+    void fun()
+    { cout<<"Inside Base fun \n";}
+
+    virtual void gun()
+    { cout<<"Inside Base gun \n";}
+
+    virtual void sun()
+    { cout<<"Inside Base sun \n";}
+
+
+
+
+};      //8 bytes
+
+class Derived : public Base
+{
+    public:
+    int x,y;
+
+    void fun()
+    { cout<<"Inside Derived fun \n";}    //redefination
+
+    void sun()
+    { cout<<"Inside Derived sun \n";}    //redefination
+
+    virtual void run()
+    { cout<<"Inside Derived run \n";}     //defination
+
+
+
+
+
+
+};     //16 byte
+
+
+
+int main()
+{ 
+    
+    Base *bp = new Derived();  //upcasting
+ 
+    bp->fun();   //base fun
+    bp->gun();   //base gun
+    bp->sun();   //derived sun
+    //bp->run();   //error
+
+
+    return 0;
+}
